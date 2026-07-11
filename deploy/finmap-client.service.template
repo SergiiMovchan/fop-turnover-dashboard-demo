@@ -1,0 +1,21 @@
+[Unit]
+Description=FinMap Dashboard — {{CLIENT_NAME}}
+After=network.target
+
+[Service]
+Type=simple
+User=finmap
+WorkingDirectory=/opt/finmap
+EnvironmentFile=/opt/finmap/clients/{{CLIENT_NAME}}/.env
+ExecStart=/opt/finmap/venv/bin/python -m streamlit run app.py \
+    --server.port {{PORT}} \
+    --server.address 127.0.0.1 \
+    --server.headless true \
+    --server.enableCORS false \
+    --server.enableXsrfProtection true \
+    --browser.gatherUsageStats false
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,9 @@
+.env
+.keys/
+clients/**/.env
+clients/**/streamlit.log
+.run_local.pids
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
